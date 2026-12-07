@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>ZenBell - Mindfulness Meditation Bell</title>
+  <meta name="theme-color" content="#0d1117">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Top Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">
+          <img src="logo.png" alt="ZenBell Logo" style="width: 100%; height: 100%; border-radius: 10px; object-fit: contain;">
+        </div>
+        <div>
+          <h1 class="brand-title">ZenBell</h1>
+          <p class="brand-sub">Pure Mindfulness &amp; Awareness Bell</p>
+        </div>
+      </div>
+      
+      <!-- Master ON/OFF Switch -->
+      <div class="master-switch-wrap">
+        <span class="switch-status" id="masterStatusText">ON</span>
+        <label class="switch">
+          <input type="checkbox" id="masterToggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-body">
+
+      <!-- Status Indicator Pill -->
+      <div class="status-banner">
+        <div class="status-pill" id="statusPill">
+          <span class="pulse-dot" id="statusDot"></span>
+          <span id="statusMessage">Active &amp; Listening</span>
+        </div>
+      </div>
+
+      <!-- Sacred Central Bell Sphere (Interactive Tap to Strike) -->
+      <section class="bell-hero-section">
+        <div class="bell-touch-zone" id="bellTouchZone" title="Tap to Strike Bell">
+          <div class="ripple ripple-1"></div>
+          <div class="ripple ripple-2"></div>
+          <div class="ripple ripple-3"></div>
+          
+          <div class="bell-sphere">
+            <div class="bell-inner-glow"></div>
+            <div class="bell-glyph">
+              <!-- Elegant Temple Bell Silhouette -->
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <path d="M32 8 C30 8 28 10 28 12 L28 14 C18 16 14 26 14 38 L14 44 L10 48 L54 48 L50 44 L50 38 C50 26 46 16 36 14 L36 12 C36 10 34 8 32 8 Z" fill="rgba(212, 175, 55, 0.15)"></path>
+                <circle cx="32" cy="53" r="3" fill="currentColor"></circle>
+              </svg>
+            </div>
+            <span class="strike-hint">TAP TO CHIME</span>
+          </div>
+        </div>
+
+        <!-- Next Bell Countdown Display -->
+        <div class="countdown-card">
+          <span class="countdown-label">NEXT MINDFUL CHIME IN</span>
+          <div class="countdown-timer" id="countdownTimer">--:--</div>
+          <span class="next-time-sub" id="nextTimeSub">Calculating next interval...</span>
+        </div>
+      </section>
+
+      <!-- Settings Section -->
+      <section class="settings-card">
+        
+        <!-- 1. Sound Tone Selection (Meditation Gong & Meditation Chime) -->
+        <div class="setting-group">
+          <div class="setting-header">
+            <label class="setting-title">Acoustic Bell Tone</label>
+            <span class="setting-badge" id="currentToneBadge">Meditation Gong</span>
+          </div>
+          <div class="tone-chips-grid">
+            <button class="tone-chip active" data-sound="gong">
+              <span class="tone-icon">🪘</span>
+              <div class="tone-info">
+                <span class="tone-name">Meditation Gong</span>
+                <span class="tone-freq">Deep &amp; Soothing Temple Gong</span>
+              </div>
+            </button>
+            <button class="tone-chip" data-sound="chime">
+              <span class="tone-icon">✨</span>
+              <div class="tone-info">
+                <span class="tone-name">Meditation Chime</span>
+                <span class="tone-freq">Crystal Pure Short Bell</span>
+              </div>
+            </button>
+            <button class="tone-chip" data-sound="tibetan">
+              <span class="tone-icon">🥣</span>
+              <div class="tone-info">
+                <span class="tone-name">Tibetan Bowl</span>
+                <span class="tone-freq">432Hz Sacred Resonance</span>
+              </div>
+            </button>
+            <button class="tone-chip" data-sound="japanese">
+              <span class="tone-icon">🔔</span>
+              <div class="tone-info">
+                <span class="tone-name">Bonshō Bell</span>
+                <span class="tone-freq">Japanese Temple Bell</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Interval Schedule Mode -->
+        <div class="setting-group">
+          <div class="setting-header">
+            <label class="setting-title">Chime Schedule</label>
+            <div class="mode-toggle">
+              <button class="mode-btn active" id="btnModeFixed">Fixed Interval</button>
+              <button class="mode-btn" id="btnModeRandom">Random Surprise</button>
+            </div>
+          </div>
+
+          <!-- Fixed Interval Buttons (1, 2, 3, 4, 5, then +5 min increments) -->
+          <div class="interval-pills" id="fixedIntervalGroup">
+            <button class="pill" data-minutes="1">1 min</button>
+            <button class="pill" data-minutes="2">2 min</button>
+            <button class="pill" data-minutes="3">3 min</button>
+            <button class="pill" data-minutes="4">4 min</button>
+            <button class="pill active" data-minutes="5">5 min</button>
+            <button class="pill" data-minutes="10">10 min</button>
+            <button class="pill" data-minutes="15">15 min</button>
+            <button class="pill" data-minutes="20">20 min</button>
+            <button class="pill" data-minutes="25">25 min</button>
+            <button class="pill" data-minutes="30">30 min</button>
+            <button class="pill" data-minutes="45">45 min</button>
+            <button class="pill" data-minutes="60">60 min</button>
+          </div>
+
+          <!-- Random Interval Sliders -->
+          <div class="random-interval-box hidden" id="randomIntervalGroup">
+            <p class="setting-desc">A gentle chime will ring at random unpredictable moments within your window:</p>
+            <div class="random-inputs-row">
+              <div class="input-block">
+                <span>Minimum:</span>
+                <select id="randomMinSelect" class="zen-select">
+                  <option value="1">1 min</option>
+                  <option value="2">2 min</option>
+                  <option value="3">3 min</option>
+                  <option value="5" selected>5 min</option>
+                  <option value="10">10 min</option>
+                  <option value="15">15 min</option>
+                </select>
+              </div>
+              <div class="input-block">
+                <span>Maximum:</span>
+                <select id="randomMaxSelect" class="zen-select">
+                  <option value="5">5 min</option>
+                  <option value="10">10 min</option>
+                  <option value="15" selected>15 min</option>
+                  <option value="20">20 min</option>
+                  <option value="30">30 min</option>
+                  <option value="60">60 min</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Active Hours & Quiet Sleep Hours -->
+        <div class="setting-group">
+          <div class="setting-header">
+            <label class="setting-title">Quiet Hours (Sleep &amp; Rest)</label>
+            <label class="switch switch-sm">
+              <input type="checkbox" id="quietToggle" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+          <p class="setting-desc">Bells will stay completely silent during this rest window:</p>
+          <div class="time-range-row">
+            <div class="time-input-wrap">
+              <span>Bedtime (Start):</span>
+              <input type="time" id="quietStartTime" value="22:00" class="zen-time-input">
+            </div>
+            <div class="time-input-wrap">
+              <span>Wake Up (End):</span>
+              <input type="time" id="quietEndTime" value="07:00" class="zen-time-input">
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Silence on Phone Silent Mode (Mute when phone is Silent/Vibrate/DND) -->
+        <div class="setting-group">
+          <div class="setting-header">
+            <div>
+              <label class="setting-title">Silence on Phone Silent Mode</label>
+              <p class="setting-desc">Stay completely silent when mobile is in Silent or Vibrate mode</p>
+            </div>
+            <label class="switch switch-sm">
+              <input type="checkbox" id="respectSilentToggle" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 4. Sound Volume & Strike Repeats -->
+        <div class="setting-group">
+          <div class="volume-repeats-grid">
+            <div class="vol-col">
+              <div class="vol-label-row">
+                <span>Chime Volume (Loud &amp; Clear)</span>
+                <span id="volumeValueLabel">100%</span>
+              </div>
+              <input type="range" id="volumeSlider" min="0.2" max="1.0" step="0.05" value="1.0" class="zen-slider">
+            </div>
+            <div class="repeats-col">
+              <span class="vol-label-row">Bell Strikes</span>
+              <div class="repeat-buttons">
+                <button class="repeat-btn active" data-repeats="1">1x</button>
+                <button class="repeat-btn" data-repeats="2">2x</button>
+                <button class="repeat-btn" data-repeats="3">3x</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span>100% Offline • Zero Battery Drain • No Ads</span>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="sound_data.js"></script>
+  <script src="audio.js"></script>
+  <script src="scheduler.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
